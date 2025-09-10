@@ -1,20 +1,54 @@
 package com.example.stressrelesee
 
 import android.os.Bundle
-import androidx.activity.enableEdgeToEdge
+import android.os.Handler
+import android.os.Looper
 import androidx.appcompat.app.AppCompatActivity
-import androidx.core.view.ViewCompat
-import androidx.core.view.WindowInsetsCompat
+import com.example.stressrelesee.databinding.ActivityMeditasiBinding
 
-class activity_meditasi : AppCompatActivity() {
+class MeditasiActivity : AppCompatActivity() {
+
+    private lateinit var binding: ActivityMeditasiBinding
+    private val handler = Handler(Looper.getMainLooper())
+    private lateinit var runnable: Runnable
+    private var countdownValue = 4
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        enableEdgeToEdge()
-        setContentView(R.layout.activity_meditasi)
-        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main)) { v, insets ->
-            val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
-            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
-            insets
+        binding = ActivityMeditasiBinding.inflate(layoutInflater)
+        setContentView(binding.root)
+
+        setupTimer()
+        startTimer()
+
+        binding.btnReset.setOnClickListener {
+            stopTimer()
+            countdownValue = 4
+            startTimer()
         }
+    }
+
+    private fun setupTimer() {
+        runnable = Runnable {
+            binding.tvTimer.text = countdownValue.toString()
+            countdownValue--
+            if (countdownValue < 1) {
+                countdownValue = 4
+            }
+            handler.postDelayed(runnable, 1000) // Ulang setiap 1 detik
+        }
+    }
+
+    private fun startTimer() {
+        handler.post(runnable)
+    }
+
+    private fun stopTimer() {
+        handler.removeCallbacks(runnable)
+    }
+
+    override fun onDestroy() {
+        super.onDestroy()
+        stopTimer() // Penting untuk mencegah memory leak
     }
 }
