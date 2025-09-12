@@ -6,7 +6,7 @@
     <color name="md_theme_onSecondary">#1F3340</color>
     <color name="md_theme_background">#F7FAFC</color>
     <color name="md_theme_onBackground">#191C1E</color>
-    <color name="md_theme_surface">#F7FAFC</color>
+    <color name="md_theme_surface">#FFFFFF</color>
     <color name="md_theme_onSurface">#191C1E</color>
     <color name="md_theme_surfaceVariant">#DFE2EB</color>
     <color name="md_theme_onSurfaceVariant">#42474E</color>

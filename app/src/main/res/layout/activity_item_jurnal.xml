@@ -20,7 +20,7 @@
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent"
             app:tint="?attr/colorPrimary"
-            tools:src="@drawable/ic_mood" />
+            tools:src="@drawable/ic_person_outline" />
 
         <TextView
             android:id="@+id/tvFeeling"
@@ -60,4 +60,4 @@
             tools:text="Hari ini adalah hari yang sangat menyenangkan. Meditasi pagi ini benar-benar membantuku untuk fokus dan memulai hari dengan pikiran yang jernih. Aku merasa lebih produktif." />
 
     </androidx.constraintlayout.widget.ConstraintLayout>
-</com.google.android.material.card.MaterialCardView>aintLayout>
+</com.google.android.material.card.MaterialCardView>

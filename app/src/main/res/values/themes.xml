@@ -1,14 +1,20 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
+
+    <!-- Base application theme -->
     <style name="Base.Theme.StressRelease" parent="Theme.Material3.Light.NoActionBar">
+        <!-- Warna utama -->
         <item name="colorPrimary">@color/md_theme_primary</item>
         <item name="colorOnPrimary">@color/md_theme_onPrimary</item>
         <item name="colorSecondary">@color/md_theme_secondary</item>
         <item name="colorOnSecondary">@color/md_theme_onSecondary</item>
+
+        <!-- Background & surface -->
         <item name="android:colorBackground">@color/md_theme_background</item>
         <item name="colorOnBackground">@color/md_theme_onBackground</item>
         <item name="colorSurface">@color/md_theme_surface</item>
         <item name="colorOnSurface">@color/md_theme_onSurface</item>
     </style>
 
+    <!-- Theme utama -->
     <style name="Theme.StressRelease" parent="Base.Theme.StressRelease" />
 </resources>
